@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="game-layout">
+<section class="card game-card">
+  <div class="game-status">
+    <p class="mode-label">
+      {% if mode == 'normal' %}
+        通常モードでチャレンジ中
+      {% else %}
+        鬼モードでチャレンジ中
+      {% endif %}
+    </p>
+    <p class="guide">1〜{{ max_number }}の数字を入力してね。</p>
+    {% if mode == 'oni' %}
+      <p class="attempts">のこり {{ remaining_attempts }} 回（全{{ attempt_limit }}回まで）</p>
+    {% endif %}
+  </div>
+
+  {% if error %}
+    <div class="alert error">{{ error }}</div>
+  {% endif %}
+
+  {% if latest_feedback and not game_over %}
+    <div class="alert hint">{{ latest_feedback }}</div>
+  {% endif %}
+
+  {% if praise and game_over %}
+    <div class="alert success">{{ praise }}</div>
+  {% endif %}
+
+  {% if not game_over %}
+    <form method="post" class="guess-form">
+      <label for="guess">数字を入れてみよう</label>
+      <div class="input-row">
+        <input type="number" id="guess" name="guess" min="1" max="{{ max_number }}" required />
+        <button class="btn primary" type="submit" name="action" value="guess">こたえる</button>
+      </div>
+    </form>
+    <form method="post" class="giveup-form">
+      <input type="hidden" name="action" value="giveup" />
+      <button class="btn ghost" type="submit">あきらめる</button>
+    </form>
+  {% else %}
+    <div class="result-actions">
+      {% if forced_fail %}
+        <p class="result-message">{{ forced_message or "残念！もう一度チャレンジしよう！" }}</p>
+        <div class="button-row">
+          <a class="btn secondary" href="{{ url_for('index') }}">終了する</a>
+          <a class="btn accent" href="{{ url_for('select_mode', mode=mode) }}">もう一度チャレンジ</a>
+        </div>
+      {% else %}
+        <p class="result-message">やったね！数字を言い当てたよ！</p>
+        <div class="button-row">
+          <a class="btn secondary" href="{{ url_for('index') }}">終了する</a>
+          <a class="btn accent" href="{{ url_for('select_mode', mode=mode) }}">もう一度チャレンジ</a>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+{% if history %}
+<section class="card history-card">
+  <h2>これまでの記録</h2>
+  <p>「ユーザーが入力した数字」と「コンピューターの回答」の一覧だよ。</p>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>回数</th>
+          <th>ユーザーの数字</th>
+          <th>コンピューターの回答</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for turn in history %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ turn.guess }}</td>
+            <td>{{ turn.response }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ひらめきナンバークエスト</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>ひらめきナンバークエスト</h1>
+      <p class="tagline">考える力をレベルアップ！</p>
+    </header>
+    <main class="content-wrapper">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

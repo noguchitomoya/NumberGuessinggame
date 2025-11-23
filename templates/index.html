@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card intro-card">
+  <h2>モードを選ぼう！</h2>
+  <p>コンピューターがえらんだ1〜100の数字を当てられるかな？</p>
+  <div class="mode-grid">
+    <article class="mode-card">
+      <h3>通常モード</h3>
+      <p>ヒントをたよりにじっくり考えよう。正解するまでチャレンジできるよ。</p>
+      <a class="btn primary" href="{{ url_for('select_mode', mode='normal') }}">スタート</a>
+    </article>
+    <article class="mode-card">
+      <h3>鬼モード</h3>
+      <p>10回以内に当てられるかな？集中力マックスで挑戦だ！</p>
+      <a class="btn accent" href="{{ url_for('select_mode', mode='oni') }}">スタート</a>
+    </article>
+  </div>
+</section>
+
+<section class="card tips-card">
+  <h2>あそびかた</h2>
+  <ul>
+    <li>まずは仮説を立てよう。</li>
+    <li>ヒントをよく聞いて次の数字を考えてみよう。</li>
+    <li>答えに近づいたら、最後はひらめきで決めよう！</li>
+  </ul>
+</section>
+{% endblock %}
